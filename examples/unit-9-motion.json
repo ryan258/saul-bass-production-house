@@ -245,11 +245,11 @@
     }
   },
   "motion_registration": {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "profile": "named-cut-full-film-v1",
     "project": "../../../nonsense/unit-9/svg-film-v01/motion-canvas/full-film-v01/project.ts",
     "planSha256": "0135103e578f125f640c0a68b4e54eea75cb90d399d0cd2da1e4339345eb0481",
-    "cuesSha256": "ee1d8d98c68a3ed6c2401e11739650c326cfd9c8c32dd59946c8272e666501c8",
+    "cuesSemanticSha256": "171b6becd62f289df8c4b0d6a8bd77eefedaa4e1f0b959621b69842d4be40d7f",
     "renderSpecSha256": "443fd203f63e04f4ca33e054fb8385e89d868dd0896fd0da65f1d72a6e7f0b12",
     "sourceAudioSha256": "a58b2139e62d40ef1da179100427ed7b6cd049d0a3292714ffa80d28cddbf78f"
   }
