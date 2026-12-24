@@ -83,7 +83,7 @@ hashes, and probed media pass the shared gate. It will rerender the entire set i
 the build identity changed. Omitting `--run` uses the explicitly saved active run, or the partial default when no run is selected.
 Plain `motion-shots` without `--resume` always requests fresh selected shots.
 
-`conform` additionally needs a separate `reference` movie in the configuration.
+`conform` additionally needs a separate `reference` movie in the configuration or via `--reference`.
 
 A complete render already exists (see below). To make a new one in the default
 output, run these explicitly:

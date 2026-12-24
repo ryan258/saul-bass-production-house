@@ -96,7 +96,7 @@ Explicit Motion Canvas shot projects and full-project frame windows can now gene
 
 Full-film baseline audio is compared to the verified editor/source WAV before rendering, including duration, rate and channel format. Pulse cues must have valid positive contained intervals and must not compete for the same signal. Typechecking includes config-read diagnostics and verifies that the requested project was checked.
 
-`./unit9 motion-cache-status` is read-only receipt/hash evidence; it does not probe media or certify reusable sections. Use `./unit9 motion-film --repair-cache` only for deliberate recovery of a damaged receipt; its exact old bytes are retained as `chunks.damaged-*.json` before unverifiable sections are rebuilt.
+`./unit9 motion-cache-status` is read-only receipt/hash evidence; it does not probe media or certify reusable sections. Use `./unit9 motion-film --repair-cache` only for deliberate recovery of a damaged receipt; its exact old bytes are retained as `chunks.damaged-*.json` and its preserved path is reported to `stderr` before unverifiable sections are rebuilt.
 
 Registered cue identity now normalizes computed editor cache fields while retaining seed/custom metadata. Upgrade a legacy registration deliberately with `./unit9 motion-register --refresh` after reviewing saved cues. Registration follows the active named run or a first-option `--run NAME` override; `--run default` targets the default. A named refresh preserves its output/delivery settings and retains its prior config for recovery. The shared edit, default config, and selected config promote together with rollback; a shared timing change can stale other named runs.
 

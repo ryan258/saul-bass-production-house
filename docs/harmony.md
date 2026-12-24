@@ -1,6 +1,6 @@
 # Harmony repair ledger — 2026-10-21 (Verified 2026-11-13)
 
-All rows below describe source changes prepared and verified against the full regression suite. The full Python suite passes **292 tests** (`./scripts/test.sh`) and Node editor dependency checks pass 2 tests cleanly. Existing production media and historical receipts remain preserved until an intentional rebuild is requested. Run the focused follow-up in [current state](current-state.md) locally before rebuilding production media.
+All rows below describe source changes prepared and verified against the full regression suite. The full Python suite passes **292 tests** (`./scripts/test.sh`) and Node editor dependency checks pass 2 tests cleanly. Existing production media and historical receipts remain preserved until an intentional rebuild is requested. See [current state](current-state.md) for next operational steps before rebuilding production media.
 
 October 24 follow-up: Ryan supplied an initial 281-test result with 16 failures and 1 error. The log identified path-alias handling in native source-copy validation/test fixtures and a conform-message compatibility mismatch. After the corrections and portable symlink regressions, Ryan's affected-module rerun passed **34 tests** in 21.154 seconds. The receipt is `.local/review/harmony-followup.log`; [current state](current-state.md) distinguishes this pass from subsequent source changes and pending full-suite acceptance. Subsequent expansion to 292 tests verified registration and editorial preservation across the entire suite.
 

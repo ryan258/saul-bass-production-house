@@ -4,7 +4,7 @@ SBPH is version **0.2.0**, a local, single-user graphic-film toolkit. The shared
 
 ## Current implementation
 
-The harmony repair pass changes framework source, so **every existing handled-shot build is stale by design**. Prior movies, packages, receipts, original recordings, and the sibling Unit 9 source tree remain preserved. The repaired source is verified against the full regression suite (292 tests pass). Existing production media remains preserved until an intentional rebuild is requested.
+The harmony repair pass changes framework source, so **every existing handled-shot build is stale by design**. Prior movies, packages, receipts, original recordings, and the sibling Unit 9 source tree remain preserved. The harmony pass was verified against the full regression suite (292 tests passed on `dc86985`). Subsequent source cleanup (unused-import/dead-local removal, `--repair-cache` backup-path logging to `stderr`, and staged `fsync`+`link` writes in `screen-record`) and the `schemaVersion: 2` registration refresh are in place; run `./scripts/test.sh` locally to verify them before any intentional rebuild. Existing production media remains preserved until an intentional rebuild is requested.
 
 Implemented corrections cover Resolve acceptance and media identity, native full-film audio binding, source/output protection, shot filename collisions, pulse and TypeScript validation, paired registration recovery, explicit damaged-manifest/cache recovery, local writer locks, staged editorial/review artifacts, channel/level audio checks, and accurate status/evidence reporting. See [the repair ledger](harmony.md) for contracts and remaining acceptance.
 
@@ -14,7 +14,7 @@ The full Python test suite passed: **292 tests in 46.3s** (`./scripts/test.sh`),
 
 Earlier in the repair cycle (October 24), Ryan ran the full suite (281 tests, 16 failures and 1 error) which identified macOS path-alias differences (`/var` vs `/private/var`) and conform wording. Follow-up corrections resolved those differences and added portable symlink regressions, after which affected-module reruns and the subsequent expanded 292-test suite verified all contracts.
 
-GitNexus was refreshed against HEAD and current uncommitted changes (123 files, 1,380 nodes, 3,561 edges, 65 communities, 114 processes). Read-only status/preflight confirms the selected `full-run-ti36vxyf` configuration and its 63 required sources are present.
+Read-only status/preflight confirms the selected `full-run-ti36vxyf` configuration is now upgraded to semantic cue identity (`schemaVersion: 2`) and all 63 required sources are present (`ready`). Local Homebrew FFmpeg/ffprobe also updated from `9.0.2` to `9.1`, which independently stales the historical October 18 build.
 
 ## Artifact evidence before this repair
 
@@ -34,11 +34,7 @@ The detailed earlier logs are [historical](history/2026-10-18.md). They are reta
 
 ## Short next actions
 
-The full regression suite and registration checks are verified. The next operational steps before production release are intentional native rebuild, first-cut review, and real Resolve acceptance:
-
-```sh
-./scripts/test.sh test_motion_registration
-```
+The active native registration (`full-run-ti36vxyf` and `examples/unit-9-motion.json`) is already upgraded to semantic cue identity (`schemaVersion: 2`), with prior selected config retained under `.registration-history/`. After verifying the latest source cleanup with `./scripts/test.sh`, the next operational steps before production release are intentional native rebuild, first-cut review, and real Resolve acceptance.
 
 This checkout now has the complete native run selected in `.local/`. To repeat or change that explicit selection after source verification:
 

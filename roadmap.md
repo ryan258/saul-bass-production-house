@@ -54,7 +54,7 @@ For the concrete delivery checklist and run orders, see the [v1.0 Checklist](doc
 
 ### Milestone 3: Current-source acceptance (In Progress)
 
-The [current state](docs/current-state.md) is authoritative; the [repair ledger](docs/harmony.md) describes implemented corrections awaiting terminal verification.
+The [current state](docs/current-state.md) is authoritative; the [repair ledger](docs/harmony.md) records the implemented and regression-verified corrections.
 
 - [x] Historical October 18 suite result: 213 tests (not current-source verification).
 - [x] Historical native proof/full-film render, interruption, and resume acceptance.

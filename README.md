@@ -168,7 +168,7 @@ New here? Start with the [guide](docs/guide.md), the [roadmap](roadmap.md) (and 
 
 ## Current repair and acceptance status
 
-The October harmony repairs and registration workflows are implemented and verified against the full regression suite (292 tests passing). All existing shot builds are stale after framework edits. Start with [current state](docs/current-state.md) and the [repair ledger](docs/harmony.md), which supersede older historical status passages.
+The October harmony repairs and registration workflows are implemented, and Unit 9's active native registration (`full-run-ti36vxyf` and `examples/unit-9-motion.json`) is upgraded to semantic cue identity (`schemaVersion: 2`). The full regression suite (292 Python tests, 2 Node tests) passed on the prior harmony commit; re-run `./scripts/test.sh` locally to verify the subsequent cleanup and durability polish before rebuilding. All existing shot builds are stale after framework edits. Start with [current state](docs/current-state.md) and the [repair ledger](docs/harmony.md), which supersede older historical status passages.
 
 Select the complete native run once with `./unit9 motion-use full-run-ti36vxyf`; use `motion-status`, `motion-preflight`, and `motion-evidence` to orient without rendering. `motion-use default` restores the partial default. After a deliberate shot rebuild, `motion-finish` completes timeline/assembly/check/conform/package gates without rendering shots.
 
