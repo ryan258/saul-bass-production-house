@@ -1,7 +1,7 @@
 """Local, hash-bound evidence and explicit human screening attestations."""
 from pathlib import Path
-import json,uuid
-from .project import sha,dump,shot_filename
+import json,os,sys,tempfile,uuid
+from .project import sha,shot_filename
 from .delivery import delivery_path
 from .media import output_lock,_protect_output_inputs
 from .workflow import now
@@ -71,6 +71,14 @@ def record_screening(p,screened=False,first_cuts=False,text=None):
             'delivery':str(movie),'deliverySha256':movie_hash,'mediaVerificationSha256':sha(p.output/'media-verification.json'),
             'watchedEntireMovie':True,'reviewedFirstCutFrames':True,'notes':text or '',
             'limit':'Explicit owner attestation, not measured viewing, creative approval, or Resolve acceptance.'}
-        if sha(movie)!=movie_hash or p.source_inventory()[0]!=fingerprint:raise ValueError('Delivery or sources changed before screening record save')
-        with path.open('x',encoding='utf-8') as stream:stream.write(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
+        candidate=None
+        try:
+            with tempfile.NamedTemporaryFile(mode='w',encoding='utf-8',prefix='.screening-',dir=folder,delete=False) as stream:
+                candidate=Path(stream.name);stream.write(json.dumps(report,indent=2,ensure_ascii=False)+'\n');stream.flush();os.fsync(stream.fileno())
+            if sha(movie)!=movie_hash or p.source_inventory()[0]!=fingerprint:raise ValueError('Delivery or sources changed before screening record save')
+            os.link(candidate,path)
+        finally:
+            if candidate is not None:
+                try:candidate.unlink(missing_ok=True)
+                except OSError:print('sbph: Screening staging retained: '+str(candidate),file=sys.stderr)
         return {**report,'file':str(path)}

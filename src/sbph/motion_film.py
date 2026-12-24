@@ -1,10 +1,10 @@
 """Bounded, resumable full-film renders using Motion Canvas's official renderer."""
 from pathlib import Path
 from fractions import Fraction
-import copy, hashlib, io, json, math, shutil, subprocess, time, wave
+import copy, hashlib, json, math, shutil, subprocess, sys, time, wave
 import ffmpeg
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 from .project import FRAMEWORK, binary, dump, sha, read_object, path_within
 from .media import COLOR, BSF, probe, _run_ffmpeg, _promote_files, _candidate_directory, locked_output, _protect_output_inputs
 from .motion import pcm, verify_audio_window
@@ -187,7 +187,8 @@ def _cache_data(cache,repair=False):
         # any receipt. The verified old delivery and section media remain intact.
         import tempfile
         with tempfile.NamedTemporaryFile(prefix='chunks.damaged-',suffix='.json',dir=cache.parent,delete=False) as saved:
-            saved.write(cache.read_bytes())
+            saved.write(cache.read_bytes());backup=saved.name
+        print('sbph: Damaged native chunk receipt preserved: '+str(backup),file=sys.stderr)
         return {}
 
 

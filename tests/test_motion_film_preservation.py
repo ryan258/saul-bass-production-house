@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 from types import SimpleNamespace
 import unittest
-from unittest.mock import Mock,patch
+from unittest.mock import patch
 
 import ffmpeg
 from PIL import Image
@@ -296,8 +296,10 @@ class MotionFilmPreservation(unittest.TestCase):
         self.cache.write_bytes(b'{damaged receipt')
         with self.assertRaisesRegex(ValueError,'repair-cache'):self.build()
         self.renderer.assert_not_called();self.assertEqual(self.cache.read_bytes(),b'{damaged receipt')
-        with contextlib.redirect_stdout(io.StringIO()):film.build(self.p,chunk_frames=30,repair_cache=True)
+        stderr=io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(stderr):film.build(self.p,chunk_frames=30,repair_cache=True)
         saved=list(self.out.glob('chunks.damaged-*.json'));self.assertEqual(len(saved),1)
+        self.assertIn(str(saved[0]),stderr.getvalue())
         self.assertEqual(saved[0].read_bytes(),b'{damaged receipt');self.assertEqual(len(json.loads(self.cache.read_text())['chunks']),2)
 
     def test_one_second_sections_follow_the_film_frame_rate(self):
