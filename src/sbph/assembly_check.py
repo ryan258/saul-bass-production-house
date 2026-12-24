@@ -1,5 +1,5 @@
 """Conform a library-built assembly against the original full-frame viewing reference."""
-import subprocess,json
+import subprocess
 from fractions import Fraction
 import numpy as np
 from .media import probe,locked_output,_protect_output_inputs,_candidate_directory,_promote_files

@@ -1,7 +1,7 @@
 from pathlib import Path
 import ffmpeg
 from .media import render_picture,COLOR,BSF,_run_ffmpeg,_validate_video,_promote_files,_candidate_directory,_protect_output_inputs,locked_output
-from .project import binary,dump,sha
+from .project import dump,sha
 
 @locked_output
 def preview(p,start_seconds=None,duration_seconds=None):

@@ -1,5 +1,5 @@
 """Use librosa for candidate onsets and beats; editorial intent stays human-owned."""
-import json, subprocess, importlib.metadata
+import subprocess, importlib.metadata
 import numpy as np
 import librosa
 from .project import binary,dump,sha

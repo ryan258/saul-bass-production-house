@@ -1,6 +1,6 @@
 """Focused media and interchange checks, with explicit evidence limits."""
 from pathlib import Path
-import math,subprocess,shutil,tempfile
+import math,subprocess,shutil
 from fractions import Fraction
 import numpy as np
 from .project import binary,dump,sha

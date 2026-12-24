@@ -5,7 +5,7 @@ from unittest.mock import patch
 import numpy as np
 from PIL import Image
 import test_production_validation as fixtures
-from sbph.project import Project,dump,sha,binary
+from sbph.project import Project,sha,binary
 from sbph.media import render_shots,assemble,probe
 from sbph.validation import validate_shot_set
 from sbph.timeline import timeline

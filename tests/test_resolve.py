@@ -57,7 +57,6 @@ class ResolveAcceptance(unittest.TestCase):
         self.exp=resolve.expected(self.folder)
 
     def facts(self):
-        timeline=FakeTimeline(self.exp,self.folder)
         return {'fps':float(self.exp['fps']),'markers':sorted(self.exp['markers']),'trackCounts':self.exp['trackCounts'].copy(),
             'video':[{'name':r['name'],'start':r['start'],'duration':r['duration'],'leftOffset':r['sourceStart'],'path':str(self.folder/r['file'])} for r in self.exp['video']],
             'audio':[{'name':r['name'],'start':r['start'],'duration':r['duration'],'leftOffset':r['sourceStart'],'path':str(self.folder/r['file'])} for r in self.exp['audio']]}

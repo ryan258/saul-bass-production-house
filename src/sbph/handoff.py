@@ -2,7 +2,7 @@
 from pathlib import Path, PurePosixPath
 from collections import Counter
 from urllib.parse import quote, unquote, urlsplit
-import json, math, shutil, uuid
+import math, shutil, uuid
 import opentimelineio as otio
 from .project import dump, sha
 from .media import locked_output, _protect_output_inputs

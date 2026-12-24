@@ -36,7 +36,7 @@ class WorkflowHarmony(unittest.TestCase):
         self.assertEqual(result.returncode,1);self.assertEqual(json.loads(result.stdout)['status'],'failed')
 
     def test_current_delivery_suggests_screening_and_stale_timeline_suggests_export(self):
-        movie=self.saved_delivery();before=files(self.p.root)
+        self.saved_delivery();before=files(self.p.root)
         result=production_action(self.p,{'status':'matches'},delivery(self.p))
         self.assertEqual(result['stage'],'screening');self.assertIn('exclusions',result['text']);self.assertEqual(files(self.p.root),before)
         (self.p.output/'human-edit.otio').write_bytes(b'changed export')

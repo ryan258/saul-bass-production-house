@@ -1,9 +1,9 @@
 """Motion Canvas backend: official browser renderer, shared delivery encoding."""
 from pathlib import Path
-import hashlib, json, os, shutil, subprocess, sys, tempfile, time, wave
+import hashlib, json, shutil, subprocess, sys, tempfile, time, wave
 from fractions import Fraction
 import ffmpeg
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 from .project import FRAMEWORK, binary, dump, sha, read_object, path_within
 from .media import COLOR, BSF, probe, _run_ffmpeg, _promote_files, locked_output, _protect_output_inputs
 from .fingerprint import BUILD_SCHEMA,browser_identity,digest

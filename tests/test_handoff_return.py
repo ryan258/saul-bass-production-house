@@ -95,7 +95,7 @@ class HandoffReturn(unittest.TestCase):
     def test_trim_slip_reorder_gap_duplicate_and_deletion(self):
         self.collect()
         def edit(tl):
-            track=tl.video_tracks()[0];first=track[0].deepcopy();second=track[1].deepcopy();track.clear()
+            track=tl.video_tracks()[0];second=track[1].deepcopy();track.clear()
             second.source_range=TR(RT(1,30),RT(4,30))
             track.extend([second,otio.schema.Gap(source_range=TR(RT(0,30),RT(1,30))),second.deepcopy()])
         report=compare(self.folder,self.returned(edit))

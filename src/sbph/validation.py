@@ -1,7 +1,6 @@
 """Shared, read-only production gates. No caller may bless legacy evidence."""
 from fractions import Fraction
 from pathlib import Path
-import json
 import math
 
 from .fingerprint import BUILD_SCHEMA

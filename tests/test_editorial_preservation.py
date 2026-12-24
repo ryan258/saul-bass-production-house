@@ -1,6 +1,6 @@
 """Editorial artifact generations and explicit cut-frame evidence; no Unit 9 media."""
 from pathlib import Path
-import contextlib,io,json,tempfile,unittest
+import contextlib,io,json,unittest
 from unittest.mock import patch
 import numpy as np
 import opentimelineio as otio

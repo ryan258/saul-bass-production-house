@@ -1,6 +1,6 @@
 """Bake isolated Motion Canvas bodies, then add same-shot edge holds as handles."""
 from pathlib import Path
-import json, shutil, subprocess
+import json, shutil
 import ffmpeg
 from .project import FRAMEWORK, binary, sha
 from .shot_backend import motion_projects,motion_start

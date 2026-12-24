@@ -6,7 +6,7 @@ from pathlib import Path
 import json
 import re
 
-from .project import dump,sha
+from .project import dump
 
 INTENT_FIELDS=('goal','obstacle','change','emotion','framing','exit_condition')
 KINDS={'n':'note','t':'timing','c':'clarity','v':'continuity','a':'action','s':'sound'}
